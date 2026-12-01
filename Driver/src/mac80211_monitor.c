@@ -2,18 +2,13 @@
 #include <linux/kernel.h>
 #include <linux/init.h>
 #include <linux/platform_device.h>
-#include <linux/skbuff.h>
-#include <linux/etherdevice.h>
-#include <linux/netdevice.h>
-#include <linux/string.h>
 #include <net/mac80211.h>
-#include <net/cfg80211.h>
-
 #include "mac80211_monitor.h"
 #include "tx.h"
 #include "rx.h"
-
+#define MAC_LEN 6
 /* Driver MAC address */
+
 u8 mac_addr[MAC_LEN] = {0x02, 0x11, 0x22, 0x33, 0x44, 0x55};
 
 static struct ieee80211_hw *mon_hw = NULL;
@@ -40,10 +35,10 @@ static struct ieee80211_rate mon_rates[] = {
 /* Supported band */
 static struct ieee80211_supported_band mon_band = {
     .channels = mon_channels,
-    .n_channels = ARRAY_SIZE(mon_channels),
+    .n_channels = sizeof(mon_channels)/sizeof(mon_channels[0]);
 
     .bitrates = mon_rates,
-    .n_bitrates = ARRAY_SIZE(mon_rates),
+    .n_bitrates = sizeof(mon_rates)/sizeof(mon_rates[0]);
 
     .ht_cap.ht_supported = false,
 };
@@ -121,31 +116,25 @@ static int mon_config(struct ieee80211_hw *hw,u32 changed)
 {
     struct ieee80211_conf *conf = &hw->conf;
 
-    if (changed & IEEE80211_CONF_CHANGE_CHANNEL) {
-
+    if (changed & IEEE80211_CONF_CHANGE_CHANNEL) 
+       {
         pr_info("monitor: Channel configuration changed\n");
-
-        if (conf->chandef.chan) {
-
-            pr_info("monitor: Frequency = %d MHz\n",
-                    conf->chandef.chan->center_freq);
-
-            pr_info("monitor: Center Frequency = %d MHz\n",
-                    conf->chandef.center_freq1);
-
-            pr_info("monitor: Hw value = %d\n",
-                    conf->chandef.chan->hw_value);
+        if (conf->chandef.chan) 
+        {
+            pr_info("monitor: Frequency = %d MHz\n",conf->chandef.chan->center_freq);
+            pr_info("monitor: Center Frequency = %d MHz\n", conf->chandef.center_freq1);
+            pr_info("monitor: Hw value = %d\n",conf->chandef.chan->hw_value);
         }
 
-    } else if (changed) {
-
-        pr_info("monitor: Other configuration changed: 0x%x\n",
-                changed);
-
-    } else {
-
+       } 
+        else if (changed) 
+        {
+        pr_info("monitor: Other configuration changed: 0x%x\n",changed);
+        } 
+        else 
+        {
         pr_info("monitor: No configuration changes\n");
-    }
+        }
 
     return 0;
 }
@@ -182,8 +171,7 @@ static int __init mon_init(void)
     pr_info("monitor: initializing dummy WLAN driver\n");
 
     /* Register dummy platform device */
-    mon_pdev = platform_device_register_simple(
-                    "monitor-dummy", -1, NULL, 0);
+    mon_pdev = platform_device_register_simple("monitor-dummy", -1, NULL, 0);
 
     if (IS_ERR(mon_pdev)) {
         ret = PTR_ERR(mon_pdev);
@@ -209,9 +197,7 @@ static int __init mon_init(void)
     SET_IEEE80211_PERM_ADDR(mon_hw, mac_addr);
 
     /* Supported interface modes */
-    mon_hw->wiphy->interface_modes =
-        BIT(NL80211_IFTYPE_MONITOR) |
-        BIT(NL80211_IFTYPE_STATION);
+    mon_hw->wiphy->interface_modes =1U<<NL80211_IFTYPE_MONITOR;
 
     /* Supported band */
     mon_hw->wiphy->bands[NL80211_BAND_2GHZ] = &mon_band;
