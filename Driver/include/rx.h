@@ -3,7 +3,6 @@
 
 #include <net/mac80211.h>
 
-void mon_rx(struct ieee80211_hw *hw,
-            struct sk_buff *skb);
+void mon_rx(struct ieee80211_hw *hw,struct sk_buff *skb);
 
 #endif
