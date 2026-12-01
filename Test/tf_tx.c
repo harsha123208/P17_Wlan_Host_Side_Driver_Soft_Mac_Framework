@@ -8,9 +8,9 @@
 
 int main(void)
 {
-    pcap_t *handle;
+    pcap_t *handle=NULL;
     char errbuf[PCAP_ERRBUF_SIZE] = {0};
-    unsigned char packet[PACKET_SIZE];
+    unsigned char packet[PACKET_SIZE]={0};
 
     memset(packet, 0, sizeof(packet));
 
