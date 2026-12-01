@@ -117,17 +117,10 @@ static int mon_config(struct ieee80211_hw *hw,u32 changed)
 {
     struct ieee80211_conf *conf = &hw->conf;
 
-    if (changed & IEEE80211_CONF_CHANGE_CHANNEL) 
-       {
-        pr_info("monitor: Channel configuration changed\n");
-        if (conf->chandef.chan) 
+        if (changed & IEEE80211_CONF_CHANGE_CHANNEL) 
         {
-            pr_info("monitor: Frequency = %d MHz\n",conf->chandef.chan->center_freq);
-            pr_info("monitor: Center Frequency = %d MHz\n", conf->chandef.center_freq1);
-            pr_info("monitor: Hw value = %d\n",conf->chandef.chan->hw_value);
-        }
-
-       } 
+        pr_info("monitor: Channel configuration changed\n");
+        } 
         else if (changed) 
         {
         pr_info("monitor: Other configuration changed: 0x%x\n",changed);
