@@ -69,8 +69,8 @@ static int mon_add_interface(struct ieee80211_hw *hw,struct ieee80211_vif *vif)
 
     if (vif->type == NL80211_IFTYPE_MONITOR)
         pr_info("Mode: monitor\n");
-    else if (vif->type == NL80211_IFTYPE_STATION)
-        pr_info("Mode: station mode\n");
+    else
+        pr_info("other mode\n");
 
     wdev = ieee80211_vif_to_wdev(vif);
 
