@@ -251,13 +251,13 @@ int main(void)
         return 1;
     }
 
- /*   if (pcap_datalink(handle) != DLT_IEEE802_11_RADIO)
+    if (pcap_datalink(handle) != DLT_IEEE802_11_RADIO)
     {
         printf("Radiotap interface required\n");
         pcap_close(handle);
         return 1;
     }
-*/
+
     printf("Monitor interface opened successfully\n");
     while(1)
     {
