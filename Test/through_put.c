@@ -62,7 +62,7 @@ int main(int argc, char *argv[])
     tx_end = read_bytes(interface, "tx_bytes");
     rx_end = read_bytes(interface, "rx_bytes");
 
-    elapsed = (end.tv_sec - start.tv_sec) +(end.tv_nsec - start.tv_nsec) / 1e9;
+    elapsed = (end.tv_sec - start.tv_sec) +(end.tv_nsec - start.tv_nsec) / 1000000000;
 
     if (tx_end < tx_start || rx_end < rx_start) {
         printf("Interface counters were reset\n");
