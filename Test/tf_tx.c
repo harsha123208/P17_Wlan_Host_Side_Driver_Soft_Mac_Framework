@@ -3,7 +3,7 @@
 #include <string.h>
 #include <pcap.h>
 
-#define IFACE "mon0"
+#define IFACE "wlan3"
 #define PACKET_SIZE 1500
 
 int main(void)
@@ -46,13 +46,13 @@ int main(void)
 
     if (handle == NULL)
     {
-        fprintf(stderr, "%s\n", errbuf);
+        printf("%s\n", errbuf);
         return 1;
     }
 
     if (pcap_datalink(handle) != DLT_IEEE802_11_RADIO)
     {
-        fprintf(stderr, "Radiotap format not supported\n");
+        printf("Radiotap format not supported\n");
         pcap_close(handle);
         return 1;
     }
