@@ -1,6 +1,8 @@
 #include <linux/module.h>
 #include <linux/init.h>
 #include <linux/platform_device.h>
+#include <linux/kernel.h>
+#include <linux/errno.h>
 #include <net/mac80211.h>
 #include "mac80211_monitor.h"
 #include "tx.h"
@@ -34,10 +36,10 @@ static struct ieee80211_rate mon_rates[] = {
 /* Supported band */
 static struct ieee80211_supported_band mon_band = {
     .channels = mon_channels,
-    .n_channels = sizeof(mon_channels)/sizeof(mon_channels[0]);
+    .n_channels = sizeof(mon_channels)/sizeof(mon_channels[0]),
 
     .bitrates = mon_rates,
-    .n_bitrates = sizeof(mon_rates)/sizeof(mon_rates[0]);
+    .n_bitrates = sizeof(mon_rates)/sizeof(mon_rates[0]),
 
     .ht_cap.ht_supported = false,
 };
