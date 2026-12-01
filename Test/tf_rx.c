@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <pcap.h>
 
-#define IFACE "mon0"
+#define IFACE "wlan3"
 
 int main(void)
 {
@@ -31,8 +31,8 @@ int main(void)
 }
     while (1)
     {
-        struct pcap_pkthdr *header;
-        const unsigned char *packet;
+        struct pcap_pkthdr *header=NULL;
+        const unsigned char *packet=NULL;
 
         int ret = pcap_next_ex(handle, &header, &packet);
 
@@ -44,7 +44,7 @@ int main(void)
         else if (ret == -1)
         {
             printf("RX error: %s\n", pcap_geterr(handle));
-            //break;
+            break;
         }
         else if (ret == -2)
         {
