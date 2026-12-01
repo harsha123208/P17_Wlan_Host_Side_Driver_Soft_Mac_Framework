@@ -10,10 +10,10 @@
 #define MAC_LEN 6
 /* Driver MAC address */
 
-u8 mac_addr[MAC_LEN] = {0x02, 0x11, 0x22, 0x33, 0x44, 0x55};
+static u8 mac_addr[MAC_LEN] = {0x02, 0x11, 0x22, 0x33, 0x44, 0x55};
 
-static struct ieee80211_hw *mon_hw = NULL;
-static struct platform_device *mon_pdev = NULL;
+static struct ieee80211_hw *mon_hw ;
+static struct platform_device *mon_pdev;
 
 /* Supported channels */
 static struct ieee80211_channel mon_channels[] = {
@@ -76,14 +76,14 @@ static int mon_add_interface(struct ieee80211_hw *hw,struct ieee80211_vif *vif)
 
     if (!wdev) {
         pr_err("Monitor wdev is NULL\n");
-        return 0;
+        return -ENODEV;
     }
 
     ndev = wdev->netdev;
 
     if (!ndev) {
         pr_err("Monitor netdev is NULL\n");
-        return 0;
+        return -ENODEV;
     }
 
     vpriv->ndev = ndev;
@@ -115,7 +115,7 @@ static void mon_remove_interface(struct ieee80211_hw *hw,struct ieee80211_vif *v
 /* Configuration callback */
 static int mon_config(struct ieee80211_hw *hw,u32 changed)
 {
-    struct ieee80211_conf *conf = &hw->conf;
+    
 
         if (changed & IEEE80211_CONF_CHANGE_CHANNEL) 
         {
