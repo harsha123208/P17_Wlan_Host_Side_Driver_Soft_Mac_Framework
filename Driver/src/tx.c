@@ -1,9 +1,7 @@
-#include <linux/kernel.h>
-#include <linux/skbuff.h>
+#include <linux/printk.h>
 #include <linux/string.h>
-#include <linux/etherdevice.h>
 #include <net/mac80211.h>
-
+#include <linux/skbuff.h>
 #include "Wlan_Driver.h"
 #include "tx.h"
 #include "rx.h"
@@ -44,7 +42,8 @@ void mon_tx(struct ieee80211_hw *hw,struct ieee80211_tx_control *control,struct 
     /* Copy the transmitted SKB for RX loopback */
     rx_skb = skb_copy(skb, GFP_ATOMIC);
 
-    if (!rx_skb) {
+    if (!rx_skb) 
+    {
         pr_err("MON: skb_copy failed\n");
         ieee80211_free_txskb(hw, skb);
         return;
@@ -53,7 +52,7 @@ void mon_tx(struct ieee80211_hw *hw,struct ieee80211_tx_control *control,struct 
     len = skb->len;
 
     /* Special handling for wlan2 */
-    if (vpriv->ndev &&strcmp(vpriv->ndev->name, "wlan2") == 0) {
+    if (vpriv->ndev &&strcmp(vpriv->ndev->name, "wlan3") == 0) {
 
         vpriv->tx_packets++;
         vpriv->tx_bytes += len;
@@ -98,8 +97,7 @@ void mon_tx(struct ieee80211_hw *hw,struct ieee80211_tx_control *control,struct 
             pr_info("MON: Source MAC = %pM\n", hdr->addr2);
             pr_info("MON: BSSID = %pM\n", hdr->addr3);
 
-            pr_info("MON: Sequence Number = %u\n",
-                    le16_to_cpu(hdr->seq_ctrl) >> 4);
+            pr_info("MON: Sequence Number = %u\n",le16_to_cpu(hdr->seq_ctrl) >> 4);
 
             pr_info("MON: Frame Length = %u bytes\n", skb->len);
 
@@ -107,12 +105,9 @@ void mon_tx(struct ieee80211_hw *hw,struct ieee80211_tx_control *control,struct 
 
                 payload_len = skb->len - header_len;
 
-                pr_info("MON: Payload Length = %u bytes\n",
-                        payload_len);
+                pr_info("MON: Payload Length = %u bytes\n",payload_len);
 
-                pr_info("MON: Payload = %.*s\n",
-                        (int)payload_len,
-                        (char *)(skb->data + header_len));
+                pr_info("MON: Payload = %s\n",(char *)(skb->data + header_len));
 
             } else {
 
