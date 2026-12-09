@@ -3,7 +3,7 @@
 #include <string.h>
 #include <pcap.h>
 
-#define IFACE "wlan3"
+#define IFACE "mon1"
 #define PACKET_SIZE 1500
 
 int main(void)
