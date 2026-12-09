@@ -167,11 +167,9 @@ static int __init mon_init(void)
     /* Register dummy platform device */
     mon_pdev = platform_device_register_simple("monitor-dummy", -1, NULL, 0);
 
-    if (IS_ERR(mon_pdev)) {
-        ret = PTR_ERR(mon_pdev);
-        mon_pdev = NULL;
-
-        pr_err("Platform device registration failed: %d\n", ret);
+    if (!(mon_pdev)) {
+        
+        pr_err("Platform device registration failed\n",);
         return ret;
     }
 
