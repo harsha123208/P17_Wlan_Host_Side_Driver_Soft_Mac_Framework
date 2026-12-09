@@ -52,7 +52,7 @@ void mon_tx(struct ieee80211_hw *hw,struct ieee80211_tx_control *control,struct 
     len = skb->len;
 
     /* Special handling for wlan2 */
-    if (vpriv->ndev &&strcmp(vpriv->ndev->name, "wlan3") == 0) {
+    if (vpriv->ndev &&strcmp(vpriv->ndev->name, "mon1") == 0) {
 
         vpriv->tx_packets++;
         vpriv->tx_bytes += len;
