@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <pcap.h>
 
-#define IFACE "wlan3"
+#define IFACE "mon1"
 
 int main(void)
 {
